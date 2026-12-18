@@ -107,31 +107,27 @@ form.addEventListener("submit", async event => {
   submitButton.disabled = true;
   submitButton.textContent = "Submitting…";
 
- try {
-  console.log("BOOKING: Starting submission");
-  console.log("BOOKING URL:", GOOGLE_APPS_SCRIPT_URL);
-  console.log("BOOKING DATA:", payload);
+  try {
+    console.log("BOOKING: Starting submission");
+    console.log("BOOKING URL:", GOOGLE_APPS_SCRIPT_URL);
+    console.log("BOOKING DATA:", payload);
 
-  await fetch(GOOGLE_APPS_SCRIPT_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: {
-      "Content-Type": "text/plain;charset=utf-8"
-    },
-    body: JSON.stringify(payload)
-  });
+    await fetch(GOOGLE_APPS_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(payload)
+    });
 
-  console.log("BOOKING: Fetch completed");
-
-} catch (error) {
-  console.error("BOOKING ERROR:", error);
-}
-
+    console.log("BOOKING: Fetch completed");
     message.className = "form-message ok";
-    message.textContent = "Your booking request has been submitted. Our team will contact you to confirm. If you need assistance, call 9550527683.";
+    message.textContent = "Your booking request was sent. Our team will contact you to confirm. If you need assistance, call 9550527683.";
     form.reset();
     dateInput.min = new Date().toISOString().slice(0, 10);
   } catch (error) {
+    console.error("BOOKING ERROR:", error);
     message.className = "form-message err";
     message.textContent = "We couldn't send your booking. Please try again or call 9550527683.";
   } finally {
