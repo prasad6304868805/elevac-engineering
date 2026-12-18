@@ -56,7 +56,7 @@
 <div class="field"><label>Nearby landmark</label><input name="landmark" placeholder="Optional landmark"></div>
 <div class="field full"><label>Describe the problem</label><textarea name="description" placeholder="Tell us about the issue or service you need"></textarea></div>
 </div>
-<div class="notice">Please provide your complete address so our service team can find your location. Your booking details will be sent to ELEVAC through our booking system, and WhatsApp will open with a copy for you to send.</div>
+<div class="notice">Please provide your complete address so our service team can find your location. Your booking details will be saved in our booking system. Our team will contact you to confirm the request.</div>
 <button class="btn" type="submit" style="width:100%" id="submitBooking">Submit booking request →</button>
 <div class="form-message" id="formMessage"></div>
 </form></div></div></section>
@@ -66,7 +66,6 @@
 <footer class="footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="#" style="color:#fff"><span class="brandmark">E</span><span style="color:#fff">ELEVAC ENGINEERING<small style="color:#a8c5ee">CROSSWAY POWER & THERMAL</small></span></a><p>Your Comfort... Our Commitment...<br>Professional service at your doorstep.</p></div><div><h4>Our Services</h4><p><a href="#services">AC & Refrigeration</a><br><a href="#services">Washing Machine Repair</a><br><a href="#services">Electrical Services</a></p></div><div><h4>Contact</h4><p>9550527683 — Gudala Santosh<br>9381435358 — Kolagani Sasidhar<br>Gajuwaka, Visakhapatnam – 530012</p></div></div><div class="copyright">© <span id="year"></span> ELEVAC Engineering. All rights reserved.</div></div></footer>
 <script>
 const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxuoUGVw6e9brL425BU3P3GYE99Tq0ptdt3ltC-nF-WDW2LNGtZwqCm-5jjuI19qoml/exec";
-const WHATSAPP_NUMBER = "919550527683";
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -118,26 +117,8 @@ form.addEventListener("submit", async event => {
       body: JSON.stringify(payload)
     });
 
-    const bookingRef = "ELV-" + Date.now().toString().slice(-8);
-    const address = [payload.house, payload.street, payload.area, payload.city,
-      payload.pincode, payload.landmark].filter(Boolean).join(", ");
-    const whatsappText = [
-      "New ELEVAC service booking",
-      "Reference: " + bookingRef,
-      "Name: " + payload.name,
-      "Phone: " + payload.phone,
-      "Service: " + payload.service,
-      "Preferred date: " + payload.date,
-      "Preferred time: " + payload.time,
-      "Equipment: " + (payload.equipment || "Not specified"),
-      "Address: " + address,
-      "Problem: " + (payload.problem || "Not specified")
-    ].join("\\n");
-
     message.className = "form-message ok";
-    message.textContent = "Your booking request has been sent. WhatsApp will open with your details. Please press Send in WhatsApp to notify ELEVAC. If you need confirmation, call 9550527683.";
-    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" +
-      encodeURIComponent(whatsappText), "_blank", "noopener");
+    message.textContent = "Your booking request has been submitted. Our team will contact you to confirm. If you need assistance, call 9550527683.";
     form.reset();
     dateInput.min = new Date().toISOString().slice(0, 10);
   } catch (error) {

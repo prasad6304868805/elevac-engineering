@@ -22,7 +22,7 @@ Booking ID, Timestamp, Customer Name, Phone, Service, Preferred Date, Preferred 
 
 The website submits to Apps Script using `fetch` with `mode: "no-cors"` to avoid a cross-origin preflight. Browsers do not expose the response body or status in this mode, so the website cannot independently verify that the row was successfully written. Test with a dummy booking and confirm it appears in the `Bookings` tab before accepting real bookings. The confirmation message means the browser sent the request, not that Google Sheets confirmed the write.
 
-After submission, WhatsApp opens with the booking details. The customer must press Send. The message is addressed to 9550527683.
+After submission, the website does not open WhatsApp. It displays an on-page confirmation message. The Apps Script request is sent directly to Google Sheets.
 
 ## Admin and employee dashboard
 
