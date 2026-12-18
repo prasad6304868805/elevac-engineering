@@ -107,15 +107,25 @@ form.addEventListener("submit", async event => {
   submitButton.disabled = true;
   submitButton.textContent = "Submitting…";
 
-  try {
-    // text/plain avoids a browser CORS preflight for the Apps Script web app.
-    // no-cors returns an opaque response, so the browser cannot verify the sheet write.
-    await fetch(GOOGLE_APPS_SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
+ try {
+  console.log("BOOKING: Starting submission");
+  console.log("BOOKING URL:", GOOGLE_APPS_SCRIPT_URL);
+  console.log("BOOKING DATA:", payload);
+
+  await fetch(GOOGLE_APPS_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify(payload)
+  });
+
+  console.log("BOOKING: Fetch completed");
+
+} catch (error) {
+  console.error("BOOKING ERROR:", error);
+}
 
     message.className = "form-message ok";
     message.textContent = "Your booking request has been submitted. Our team will contact you to confirm. If you need assistance, call 9550527683.";
