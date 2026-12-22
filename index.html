@@ -31,11 +31,12 @@ button,input{font:inherit}
 
 .topbar{background:#08265e;color:#dceaff;font-size:13px;padding:9px 0}
 .topbar .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative}
 .brand{display:flex;align-items:center;gap:11px;font-family:Manrope;font-weight:800;color:var(--navy)}
-.brandmark{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#1682f5,#082d78);display:grid;place-items:center;color:white;font-size:23px}
+.brandmark{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#1682f5,#082d78);display:grid;place-items:center;color:white;font-size:23px;flex-shrink:0}
 .brand small{display:block;font:700 9px 'DM Sans';letter-spacing:3px;color:#6480a8;margin-top:2px}
 .navlinks{display:flex;gap:25px;color:#41536e;font-size:14px;font-weight:700}
+.menu-toggle{display:none;border:1px solid var(--line);background:white;color:var(--navy);width:43px;height:43px;border-radius:11px;font-size:24px;cursor:pointer;align-items:center;justify-content:center;flex-shrink:0}
 
 .btn{border:0;border-radius:12px;padding:13px 19px;background:var(--blue);color:white;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn:hover{filter:brightness(1.08)}
@@ -85,7 +86,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .field{display:flex;flex-direction:column;gap:7px;margin:12px 0}
 .field label{font-size:12px;font-weight:800;color:#344967}
-.field input{border:1px solid #d8e3f0;border-radius:10px;padding:12px 13px;outline:none;background:#fbfdff;width:100%}
+.field input{border:1px solid #d8e3f0;border-radius:10px;padding:12px 13px;outline:none;background:#fbfdff;width:100%;min-width:0}
 .field input:focus{border-color:#3689f4;box-shadow:0 0 0 3px #3689f41a}
 .required{color:#e04b4b}
 .notice{background:#eff8ff;border:1px solid #d5eaff;color:#375574;padding:12px 14px;border-radius:11px;font-size:12px;line-height:1.55;margin:15px 0}
@@ -145,27 +146,154 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .success-card p{color:#65748b;line-height:1.7;font-size:14px}
 .success-follow{font-weight:800;color:#18345e!important}
 
+/* TABLET AND SMALLER SCREENS */
 @media(max-width:850px){
  .navlinks{display:none}
+ .menu-toggle{display:flex}
+ .navlinks.mobile-open{
+  display:flex;
+  position:absolute;
+  top:calc(100% - 2px);
+  left:0;
+  right:0;
+  z-index:1000;
+  flex-direction:column;
+  gap:0;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:8px;
+  box-shadow:var(--shadow);
+ }
+ .navlinks.mobile-open a{padding:13px 14px;border-radius:8px}
+ .navlinks.mobile-open a:hover{background:#f0f6ff}
  .hero-grid,.booking-shell,.about-grid{grid-template-columns:1fr}
  .services{grid-template-columns:repeat(2,1fr)}
  .footer-grid{grid-template-columns:1fr 1fr}
 }
+
+/* MOBILE */
 @media(max-width:560px){
+ body{overflow-x:hidden}
  .wrap{width:calc(100% - 28px)}
- .topbar .wrap{font-size:11px}
- .nav{height:68px}
- .nav .btn{padding:10px 12px;font-size:12px}
- .brand{font-size:14px}
- .hero-grid{padding:55px 0}
- .hero-visual{min-height:320px}
+ .topbar{padding:8px 0}
+ .topbar .wrap{font-size:10px;gap:4px;flex-direction:column;align-items:center;text-align:center}
+ .nav{height:68px;gap:8px}
+ .brand{font-size:12px;gap:8px;min-width:0}
+ .brandmark{width:37px;height:37px;border-radius:11px;font-size:20px}
+ .brand small{font-size:7px;letter-spacing:2px}
+ .menu-toggle{width:39px;height:39px;font-size:22px}
+ .nav>.btn{display:none}
+ .navlinks.mobile-open{top:calc(100% - 1px)}
+ .hero-grid{padding:48px 0;gap:30px}
+ .hero h1{font-size:clamp(34px,10vw,46px);letter-spacing:-1.5px}
+ .hero p{font-size:14px;line-height:1.7}
+ .hero-actions{gap:9px}
+ .hero-actions .btn{padding:12px 14px;font-size:12px}
+ .hero-note{gap:10px;flex-direction:column;margin-top:23px}
+ .hero-visual{min-height:290px;padding:15px;border-radius:22px}
+ .visual-card.main{left:14px;right:14px;top:35px;min-height:195px;padding:15px}
+ .visual-card.bottom{right:14px;bottom:13px;padding:10px 13px}
+ .ac-icon{font-size:46px}
+ .visual-card h3{font-size:17px}
+ .visual-card p{font-size:11px}
+ .visual-stats{gap:13px;margin-top:14px}
+ .visual-stats b{font-size:16px}
+ .visual-stats small{font-size:9px}
+ .section{padding:52px 0}
+ .section-head{margin-bottom:27px}
+ .section-head h2{font-size:27px}
+ .section-head p{font-size:13px}
  .services,.form-grid,.footer-grid{grid-template-columns:1fr}
- .form-card{padding:20px}
- .section{padding:58px 0}
- .cta{padding:27px;display:block}
- .cta .btn{margin-top:20px}
- .portal-card{padding:15px}
- .staff-portal{padding:25px 0 45px}
+ .services{gap:13px}
+ .service{padding:20px}
+ .service h3{font-size:17px}
+ .service p{font-size:13px}
+ .booking-shell{gap:16px}
+ .booking-aside{padding:23px;border-radius:18px}
+ .booking-aside h3{font-size:23px}
+ .form-card{padding:19px;border-radius:18px}
+ .form-card h3{font-size:21px}
+ .field{margin:10px 0}
+ .field input{font-size:16px;padding:13px}
+ .notice{font-size:11px}
+ .about-grid{gap:25px}
+ .about-art{min-height:210px;font-size:75px}
+ .about-copy h2{font-size:27px}
+ .about-copy p{font-size:13px}
+ .ticks{grid-template-columns:1fr;gap:10px}
+ .cta{padding:25px;display:block;border-radius:18px}
+ .cta h2{font-size:23px}
+ .cta p{font-size:13px;line-height:1.6}
+ .cta .btn{margin-top:19px}
+ .footer{padding:35px 0 18px}
+ .footer-grid{gap:20px}
+ .footer p,.footer a{font-size:12px}
+ .copyright{font-size:10px;line-height:2}
+ .copyright span{float:none!important;display:block;margin-top:8px}
+
+ .staff-portal{padding:24px 0 40px}
+ .portal-card{padding:13px;margin:14px 0;border-radius:14px}
+ .portal-toolbar{align-items:flex-start}
+ .portal-toolbar h2{font-size:23px!important}
+ .portal-toolbar>.portal-actions{width:100%}
+ .portal-toolbar>.portal-actions button{flex:1}
+ .portal-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px;gap:7px;margin:15px 0}
+ .portal-tabs button{white-space:nowrap;padding:10px 13px;font-size:12px}
+ .portal-table-wrap{overflow:visible}
+ .portal-table{min-width:0;width:100%;display:block}
+ .portal-table thead{display:none}
+ .portal-table tbody{display:grid;gap:13px}
+ .portal-table tbody tr{
+  display:block;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:12px;
+  background:#fff;
+  box-shadow:0 5px 15px rgba(13,52,112,.05);
+ }
+ .portal-table tbody td{
+  display:grid;
+  grid-template-columns:105px minmax(0,1fr);
+  gap:8px;
+  padding:9px 2px;
+  border-bottom:1px solid #edf1f7;
+  font-size:12px;
+  overflow-wrap:anywhere;
+ }
+ .portal-table tbody td:last-child{border-bottom:0}
+ .portal-table tbody td:before{
+  content:attr(data-label);
+  font-size:10px;
+  font-weight:800;
+  color:#65748b;
+  text-transform:uppercase;
+ }
+ .portal-table tbody td.portal-empty{
+  display:block;
+  text-align:center;
+  padding:24px 10px;
+ }
+ .portal-table tbody td.portal-empty:before{content:none}
+ .portal-actions{gap:6px}
+ .portal-actions button{padding:9px 11px}
+ .status-pill{width:max-content}
+ .modal,.success-modal{padding:14px}
+ .modalbox,.success-card{padding:22px 18px;border-radius:17px}
+ .modalbox h3{font-size:21px}
+ .success-card h2{font-size:22px}
+ .success-icon{width:64px;height:64px;font-size:35px}
+ .modalbox .btn,.success-card .btn{min-height:44px}
+}
+
+/* VERY SMALL PHONES */
+@media(max-width:360px){
+ .brand{font-size:10px}
+ .brand small{font-size:6px;letter-spacing:1.5px}
+ .brandmark{width:34px;height:34px}
+ .hero h1{font-size:33px}
+ .hero-actions .btn{padding:11px 10px;font-size:11px}
+ .portal-table tbody td{grid-template-columns:88px minmax(0,1fr)}
 }
 </style>
 </head>
@@ -184,13 +312,16 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <span class="brandmark">E</span>
   <span>ELEVAC ENGINEERING<small>CROSSWAY POWER & THERMAL</small></span>
  </a>
- <nav class="navlinks">
+
+ <nav class="navlinks" id="mainNavLinks">
   <a href="#home">Home</a>
   <a href="#services">Services</a>
   <a href="#about">About</a>
   <a href="#works">Our Works</a>
   <a href="#siteFooter">Contact Us</a>
  </nav>
+
+ <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
  <a class="btn" href="#services">Book Appointment →</a>
 </header>
 
@@ -457,7 +588,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
  </div>
 </div>
 
-<!-- AGENT LOGIN: NEW -->
+<!-- AGENT LOGIN -->
 
 <div class="modal" id="agentLoginModal">
  <div class="modalbox">
@@ -548,6 +679,25 @@ const GOOGLE_APPS_SCRIPT_URL =
 
 document.getElementById("year").textContent =
 new Date().getFullYear();
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNavLinks = document.getElementById("mainNavLinks");
+
+menuToggle.addEventListener("click", () => {
+ const isOpen = mainNavLinks.classList.toggle("mobile-open");
+ menuToggle.setAttribute("aria-expanded",String(isOpen));
+ menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+mainNavLinks.querySelectorAll("a").forEach(link => {
+ link.addEventListener("click", () => {
+  mainNavLinks.classList.remove("mobile-open");
+  menuToggle.setAttribute("aria-expanded","false");
+  menuToggle.textContent = "☰";
+ });
+});
 
 /* GENERAL POPUP */
 
@@ -878,14 +1028,14 @@ function renderPortalBookings() {
 
   return `
    <tr>
-    <td><strong>${escapeHtml(b.bookingId)}</strong></td>
-    <td>${escapeHtml(b.name)}</td>
-    <td><a href="tel:${escapeHtml(b.phone)}">${escapeHtml(b.phone)}</a></td>
-    <td>${escapeHtml(address)}</td>
-    <td>${escapeHtml(b.agentName || "—")}</td>
-    <td><span class="status-pill status-${escapeHtml(b.status)}">${escapeHtml(b.status)}</span></td>
-    <td>${escapeHtml(b.completionDate || "—")}</td>
-    <td>${actions}</td>
+    <td data-label="Booking"><strong>${escapeHtml(b.bookingId)}</strong></td>
+    <td data-label="Customer">${escapeHtml(b.name)}</td>
+    <td data-label="Phone"><a href="tel:${escapeHtml(b.phone)}">${escapeHtml(b.phone)}</a></td>
+    <td data-label="Address">${escapeHtml(address)}</td>
+    <td data-label="Agent">${escapeHtml(b.agentName || "—")}</td>
+    <td data-label="Status"><span class="status-pill status-${escapeHtml(b.status)}">${escapeHtml(b.status)}</span></td>
+    <td data-label="Completion">${escapeHtml(b.completionDate || "—")}</td>
+    <td data-label="Action">${actions}</td>
    </tr>
   `;
  }).join("");
@@ -1081,7 +1231,7 @@ document.getElementById("cancelAdminLogin")
  history.replaceState({}, "", location.pathname);
 });
 
-/* AGENT LOGIN: NEW */
+/* AGENT LOGIN */
 
 document.getElementById("agentLoginButton")
 .addEventListener("click",async () => {
@@ -1114,8 +1264,6 @@ document.getElementById("agentLoginButton")
   }
 
   agentLoginModal.classList.remove("show");
-
-  // Keep the entered code for subsequent Agent Portal requests.
   openStaffPortal("agent","",code);
 
  } catch(err) {
