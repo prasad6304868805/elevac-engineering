@@ -144,6 +144,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .success-icon{width:76px;height:76px;border-radius:50%;margin:0 auto 19px;background:#e8f8ef;color:#159b67;display:grid;place-items:center;font-size:42px;font-weight:800}
 .success-card p{color:#65748b;line-height:1.7;font-size:14px}
 .success-follow{font-weight:800;color:#18345e!important}
+
 @media(max-width:850px){
  .navlinks{display:none}
  .hero-grid,.booking-shell,.about-grid{grid-template-columns:1fr}
@@ -409,7 +410,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
   </div>
 
   <div class="portal-error" id="portalError" role="alert"></div>
-
   <div class="portal-tabs" id="portalTabs"></div>
 
   <div class="portal-card">
@@ -454,6 +454,22 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <div class="portal-error" id="loginError"></div>
   <button class="btn" type="button" id="adminLoginButton" style="width:100%">Open Admin Portal</button>
   <button class="btn outline" type="button" id="cancelAdminLogin" style="width:100%;margin-top:9px">Cancel</button>
+ </div>
+</div>
+
+<!-- AGENT LOGIN: NEW -->
+
+<div class="modal" id="agentLoginModal">
+ <div class="modalbox">
+  <h3>Agent access</h3>
+  <p class="portal-muted">Enter the private agent access code.</p>
+  <div class="field">
+   <label for="agentAccessCode">Agent access code</label>
+   <input id="agentAccessCode" type="password" placeholder="Enter agent code">
+  </div>
+  <div class="portal-error" id="agentLoginError"></div>
+  <button class="btn" type="button" id="agentLoginButton" style="width:100%">Open Agent Portal</button>
+  <button class="btn outline" type="button" id="cancelAgentLogin" style="width:100%;margin-top:9px">Cancel</button>
  </div>
 </div>
 
@@ -530,9 +546,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
 const GOOGLE_APPS_SCRIPT_URL =
 "https://script.google.com/macros/s/AKfycby5ctl-bJPkXI3GovRl-zjxbAwcrrZ5am2b3CJmNgdz_4BrWEB6C7ydR9etpqYVpjxn/exec";
 
-const AGENT_ACCESS_TOKEN =
-"aZBvE3I0ey2nc3oQiQrU92Keo935Ax37VjTJ67Ko";
-
 document.getElementById("year").textContent =
 new Date().getFullYear();
 
@@ -590,7 +603,6 @@ const formMessage = document.getElementById("formMessage");
 
 bookingForm.addEventListener("submit", async e => {
  e.preventDefault();
-
  formMessage.style.display = "none";
 
  const d = Object.fromEntries(new FormData(bookingForm).entries());
@@ -646,10 +658,12 @@ const portalRoot = document.getElementById("staffPortal");
 const portalRows = document.getElementById("portalBookings");
 const portalError = document.getElementById("portalError");
 const portalLoginModal = document.getElementById("portalLoginModal");
+const agentLoginModal = document.getElementById("agentLoginModal");
 const agentActionModal = document.getElementById("agentActionModal");
 
 let activePortalRole = "";
 let activeAdminCode = "";
+let activeAgentCode = "";
 let activeBookingAction = null;
 let portalBookingsCache = [];
 let activeTab = "Received";
@@ -712,17 +726,20 @@ function escapeHtml(value) {
  })[ch]);
 }
 
+/* PORTAL ACCESS KEY */
+
 function portalKey() {
  return activePortalRole === "admin"
   ? activeAdminCode
-  : AGENT_ACCESS_TOKEN;
+  : activeAgentCode;
 }
 
 /* OPEN PORTAL */
 
-function openStaffPortal(role,adminCode="") {
+function openStaffPortal(role,adminCode="",agentCode="") {
  activePortalRole = role;
  activeAdminCode = adminCode;
+ activeAgentCode = agentCode;
 
  document.getElementById("publicSite").classList.add("hidden");
  document.getElementById("siteFooter").classList.add("hidden");
@@ -1009,6 +1026,11 @@ document.getElementById("portalExit").addEventListener("click",() => {
  document.querySelector("header.nav").classList.remove("hidden");
  document.querySelector(".topbar").classList.remove("hidden");
 
+ activePortalRole = "";
+ activeAdminCode = "";
+ activeAgentCode = "";
+ portalBookingsCache = [];
+
  history.replaceState({}, "", location.pathname);
 });
 
@@ -1059,6 +1081,57 @@ document.getElementById("cancelAdminLogin")
  history.replaceState({}, "", location.pathname);
 });
 
+/* AGENT LOGIN: NEW */
+
+document.getElementById("agentLoginButton")
+.addEventListener("click",async () => {
+
+ const code =
+  document.getElementById("agentAccessCode").value.trim();
+
+ const error = document.getElementById("agentLoginError");
+ const button = document.getElementById("agentLoginButton");
+
+ error.style.display = "none";
+
+ if(!code) {
+  error.textContent = "Enter agent access code.";
+  error.style.display = "block";
+  return;
+ }
+
+ button.disabled = true;
+
+ try {
+  const result = await jsonpRequest({
+   role:"agent",
+   key:code,
+   action:"list"
+  });
+
+  if(!result || !result.success) {
+   throw new Error(result?.error || "Access denied.");
+  }
+
+  agentLoginModal.classList.remove("show");
+
+  // Keep the entered code for subsequent Agent Portal requests.
+  openStaffPortal("agent","",code);
+
+ } catch(err) {
+  error.textContent = err.message;
+  error.style.display = "block";
+ } finally {
+  button.disabled = false;
+ }
+});
+
+document.getElementById("cancelAgentLogin")
+.addEventListener("click",() => {
+ agentLoginModal.classList.remove("show");
+ history.replaceState({}, "", location.pathname);
+});
+
 /* URL ROUTING */
 
 (function() {
@@ -1069,7 +1142,7 @@ document.getElementById("cancelAdminLogin")
  }
 
  if(portal === "agent") {
-  openStaffPortal("agent");
+  agentLoginModal.classList.add("show");
  }
 })();
 </script>
